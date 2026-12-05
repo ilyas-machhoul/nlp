@@ -7,3 +7,5 @@ jupyter
 wordcloud
 nltk
 iterative-stratification
+requests
+tqdm

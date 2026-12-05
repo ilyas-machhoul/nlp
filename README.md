@@ -13,6 +13,7 @@ nlp/
 │   ├── interim/      cleaned.csv, train/val/test.csv, labels.json, corpus_A_unlabeled.csv   (sortie du 03)
 │   └── processed/    train/val/test.csv, corpus_A.csv, preprocessing_config.json             (sortie du 04)
 ├── notebooks/
+│   ├── 01_data_collection.ipynb
 │   ├── 02_eda.ipynb
 │   ├── 03_data_cleaning.ipynb
 │   └── 04_text_preprocessing.ipynb
@@ -24,7 +25,7 @@ nlp/
 
 | # | Étape | Notebook | Sortie |
 |---|---|---|---|
-| 01 | Collecte (NVD, 20 000 CVE) | à documenter | `data/raw/` |
+| 01 | Collecte (API NVD 2.0, 20 000 CVE) | `01_data_collection.ipynb` | `data/raw/` |
 | 02 | Exploration des données (EDA) | `02_eda.ipynb` | figures `eda_*` |
 | 03 | Nettoyage des données + étiquettes + découpage 70/15/15 | `03_data_cleaning.ipynb` | `data/interim/` |
 | 04 | Prétraitement du texte (comparaison de pipelines) | `04_text_preprocessing.ipynb` | `data/processed/` |
@@ -47,4 +48,4 @@ python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Exécuter les notebooks dans l'ordre (02 → 03 → 04) depuis le dossier `notebooks/` ou la racine du projet.
+Exécuter les notebooks dans l'ordre (01 → 02 → 03 → 04 ; le 01 recharge le CSV existant sauf si `RUN_COLLECTION = True`, clé d'API facultative dans la variable `NVD_API_KEY`) depuis le dossier `notebooks/` ou la racine du projet.
