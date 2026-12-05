@@ -1,0 +1,13 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Données (régénérées par les notebooks 03 et 04 à partir du CSV NVD)
+data/
+*.csv
+
+# Divers
+.DS_Store
+Thumbs.db
