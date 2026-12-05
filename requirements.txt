@@ -6,3 +6,4 @@ scikit-learn
 jupyter
 wordcloud
 nltk
+iterative-stratification

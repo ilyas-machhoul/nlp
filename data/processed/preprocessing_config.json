@@ -1,0 +1,13 @@
+{
+  "normalize": true,
+  "remove_leaks": true,
+  "remove_boilerplate": true,
+  "mask_entities": true,
+  "tokenizer": "security_regex",
+  "lowercase": true,
+  "drop_punct_numbers": true,
+  "stopwords": true,
+  "morphology": "stem",
+  "pipeline": "P6 + Stemming",
+  "threshold_eval": 0.3
+}

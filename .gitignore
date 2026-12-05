@@ -4,9 +4,7 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# Données (régénérées par les notebooks 03 et 04 à partir du CSV NVD)
-data/
-*.csv
+# Les données (data/) SONT versionnées : corpus brut, nettoyé et prétraité font partie des livrables.
 
 # Divers
 .DS_Store

@@ -1,20 +1,44 @@
-# NLP – Classification automatique des vulnérabilités
+# NLP – Classification multi-label des types de vulnérabilités (CWE)
 
-À partir de la description d'une vulnérabilité (NVD), prédire automatiquement son type, sa classification (CWE),
-son score de sévérité, son niveau de risque (Rating) et récupérer son identifiant CVE.
+Projet intégrateur NLP & Text Mining. À partir de la **description** d'une vulnérabilité (NVD), le modèle doit
+prédire **les types de faiblesse (CWE)** qu'elle contient. Une description peut avoir plusieurs CWE :
+c'est une classification **multi-label** (100 classes = 99 CWE avec au moins 30 exemples + `CWE-Other`).
+
+## Structure
+
+```
+nlp/
+├── data/
+│   ├── raw/          nvd_vulnerabilities_20000_clean.csv   (corpus B brut, 20 000 CVE)
+│   ├── interim/      cleaned.csv, train/val/test.csv, labels.json, corpus_A_unlabeled.csv   (sortie du 03)
+│   └── processed/    train/val/test.csv, corpus_A.csv, preprocessing_config.json             (sortie du 04)
+├── notebooks/
+│   ├── 02_eda.ipynb
+│   ├── 03_data_cleaning.ipynb
+│   └── 04_text_preprocessing.ipynb
+├── reports/figures/  graphiques enregistrés par les notebooks
+└── requirements.txt
+```
 
 ## Pipeline
 
-| # | Étape | Notebook |
-|---|---|---|
-| 01 | Collecte des données (NVD API, 20 000 CVE) | – |
-| 02 | Exploration des données (EDA) | `02_eda.ipynb` |
-| 03 | Nettoyage des données | `03_data_cleaning.ipynb` |
-| 04 | Prétraitement du texte | `04_text_preprocessing.ipynb` |
-| 05 | Feature engineering | à venir |
-| 06 | Entraînement | à venir |
-| 07 | Évaluation | à venir |
-| 08 | Inférence | à venir |
+| # | Étape | Notebook | Sortie |
+|---|---|---|---|
+| 01 | Collecte (NVD, 20 000 CVE) | à documenter | `data/raw/` |
+| 02 | Exploration des données (EDA) | `02_eda.ipynb` | figures `eda_*` |
+| 03 | Nettoyage des données + étiquettes + découpage 70/15/15 | `03_data_cleaning.ipynb` | `data/interim/` |
+| 04 | Prétraitement du texte (comparaison de pipelines) | `04_text_preprocessing.ipynb` | `data/processed/` |
+| 05 | Représentations (BoW, TF-IDF, Word2Vec, GloVe, FastText, Doc2Vec, BERT, SBERT, ELMo) | à venir | |
+| 06 | Modèles (ML classique, RNN/LSTM/GRU, BERT) + application au Corpus A | à venir | |
+| 07 | Évaluation | à venir | |
+
+**Corpus A** (non étiqueté) : 783 descriptions NVD sans CWE (surtout statut « Received »), mises de côté au 03.
+
+## Données produites
+
+- `data/interim/*.csv` : colonne `labels` = CWE séparés par `|` (ex. `CWE-79|CWE-94`).
+- `data/processed/*.csv` : en plus, `text_tfidf` (texte fortement prétraité, pour BoW / TF-IDF / Word2Vec…)
+  et `text_bert` (nettoyage léger, pour les Transformers).
 
 ## Installation
 
@@ -23,5 +47,4 @@ python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Placer `nvd_vulnerabilities_20000_clean.csv` dans `data/` (ou dans le dossier Téléchargements),
-puis exécuter les notebooks dans l'ordre. Le dossier `data/` n'est pas versionné : il est régénéré par les notebooks.
+Exécuter les notebooks dans l'ordre (02 → 03 → 04) depuis le dossier `notebooks/` ou la racine du projet.
