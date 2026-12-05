@@ -1,0 +1,8 @@
+pandas>=2.2,<3
+numpy
+matplotlib
+seaborn>=0.13
+scikit-learn
+jupyter
+wordcloud
+nltk
