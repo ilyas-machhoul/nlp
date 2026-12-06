@@ -9,3 +9,6 @@ __pycache__/
 # Divers
 .DS_Store
 Thumbs.db
+
+# Matrices de représentations (régénérées par le notebook 05, trop volumineuses)
+data/features/

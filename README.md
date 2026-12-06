@@ -11,12 +11,14 @@ nlp/
 ├── data/
 │   ├── raw/          nvd_vulnerabilities_20000_clean.csv   (corpus B brut, 20 000 CVE)
 │   ├── interim/      cleaned.csv, train/val/test.csv, labels.json, corpus_A_unlabeled.csv   (sortie du 03)
-│   └── processed/    train/val/test.csv, corpus_A.csv, preprocessing_config.json             (sortie du 04)
+│   ├── processed/    train/val/test.csv, corpus_A.csv, preprocessing_config.json             (sortie du 04)
+│   └── features/  matrices BoW, TF-IDF, Word2Vec… (sortie du 05a, régénérable, non versionné)
 ├── notebooks/
 │   ├── 01_data_collection.ipynb
 │   ├── 02_eda.ipynb
 │   ├── 03_data_cleaning.ipynb
-│   └── 04_text_preprocessing.ipynb
+│   ├── 04_text_preprocessing.ipynb
+│   └── 05a_representations_classiques.ipynb
 ├── reports/figures/  graphiques enregistrés par les notebooks
 └── requirements.txt
 ```
@@ -29,7 +31,8 @@ nlp/
 | 02 | Exploration des données (EDA) | `02_eda.ipynb` | figures `eda_*` |
 | 03 | Nettoyage des données + étiquettes + découpage 70/15/15 | `03_data_cleaning.ipynb` | `data/interim/` |
 | 04 | Prétraitement du texte (comparaison de pipelines) | `04_text_preprocessing.ipynb` | `data/processed/` |
-| 05 | Représentations (BoW, TF-IDF, Word2Vec, GloVe, FastText, Doc2Vec, BERT, SBERT, ELMo) | à venir | |
+| 05a | Représentations classiques (BoW, TF-IDF, Word2Vec, FastText, GloVe, Doc2Vec) | `05a_representations_classiques.ipynb` | `data/features/` (non versionné) |
+| 05b | Représentations contextuelles (BERT, SBERT, ELMo) | à venir | |
 | 06 | Modèles (ML classique, RNN/LSTM/GRU, BERT) + application au Corpus A | à venir | |
 | 07 | Évaluation | à venir | |
 
