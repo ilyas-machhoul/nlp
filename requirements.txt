@@ -10,3 +10,7 @@ iterative-stratification
 requests
 tqdm
 gensim
+torch
+transformers
+sentence-transformers
+h5py
