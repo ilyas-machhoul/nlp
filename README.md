@@ -27,7 +27,10 @@ nlp/
 │   ├── 06c_bert_finetuning.ipynb   (exécuté sur Google Colab, GPU T4)
 │   ├── 07_evaluation.ipynb
 │   └── 08_corpus_A.ipynb
-├── reports/figures/  graphiques enregistrés par les notebooks
+├── reports/
+│   ├── figures/                     graphiques enregistrés par les notebooks
+│   ├── rapport_projet_nlp_cwe.pdf   rapport final
+│   └── rapport_projet_nlp_cwe.docx  rapport final (Word)
 └── requirements.txt
 ```
 
@@ -60,6 +63,12 @@ Modèle final choisi sur la validation (critère : F1 macro) : **BERT fine-tuné
 L'écart de F1 macro entre BERT et la régression logistique n'est pas significatif (bootstrap, intervalle à 95 % : −0,009 à +0,041).
 
 **Corpus A** (non étiqueté) : 783 descriptions NVD sans CWE (surtout statut « Received »), mises de côté au 03.
+
+## Rapport et présentation
+
+- Rapport final : `reports/rapport_projet_nlp_cwe.pdf` (et `.docx`), 19 pages : collecte, exploration, nettoyage, prétraitement, représentations, modèles, résultats, erreurs, Corpus A, limites.
+- Présentation orale : 15 diapositives avec notes de l'orateur.
+- Le sens des 100 classes (nom officiel MITRE, explication, famille) est dans `03_data_cleaning.ipynb`, section 5 bis.
 
 ## Données produites
 
