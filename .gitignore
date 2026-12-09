@@ -12,3 +12,6 @@ Thumbs.db
 
 # Matrices de représentations (régénérées par le notebook 05, trop volumineuses)
 data/features/
+
+# Modèles entraînés (régénérés par les notebooks 06, trop volumineux)
+data/models/
